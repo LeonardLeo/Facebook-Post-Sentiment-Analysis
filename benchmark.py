@@ -29,10 +29,10 @@ def read_archive(payload):
             if len(paths) != 1:
                 raise ValueError(f"Unexpected archive path for {domain}")
             rows = []
-            for line in archive.read(paths[0]).decode("utf-8").splitlines():
+            for line in archive.read(paths[0]).decode("utf-8-sig").split("\n"):
                 if not line.strip():
                     continue
-                text, label = line.rsplit("\t", 1)
+                text, label = line.rstrip("\r").rsplit("\t", 1)
                 if label.strip() not in {"0", "1"}:
                     raise ValueError("Invalid annotation")
                 rows.append((text.strip(), "positive" if label.strip() == "1" else "negative"))
