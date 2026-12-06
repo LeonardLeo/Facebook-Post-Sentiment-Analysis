@@ -42,6 +42,21 @@ The separate [UCI Sentiment Labelled Sentences dataset](https://archive.ics.uci.
 
 The same fixed VADER scoring rules are evaluated without fitting or tuning on these labels. Since the reference annotations are binary, neutral predictions are counted as abstentions, not as correct labels. Accuracy over all sentences, coverage and accuracy among non-neutral predictions are reported separately for each domain. These reviews are not Facebook posts and do not establish three-class Facebook accuracy. No raw review text is written to the benchmark outputs.
 
+### Measured results
+
+| Review domain | Correct | Wrong polarity | Neutral / abstention | Accuracy (all) | Accuracy when decided |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Amazon | 693 | 84 | 223 | 69.30% | 89.19% |
+| IMDb | 692 | 128 | 180 | 69.20% | 84.39% |
+| Yelp | 646 | 109 | 245 | 64.60% | 85.56% |
+| Overall | 2,031 | 321 | 648 | 67.70% | 86.35% |
+
+![Correct classifications, wrong polarity and neutral abstentions by review domain](docs/review-benchmark.svg)
+
+Across the 3,000 labelled sentences, the method returned a positive or negative decision on 2,352 (78.40% coverage). Of those, 2,031 matched the reference label. Yelp had the highest abstention rate (24.50%). Reporting only accuracy when decided would obscure the 648 neutral predictions on a dataset with no neutral reference class.
+
+The [recorded benchmark run](https://github.com/LeonardLeo/sentiment_analysis_on_facebook_posts/actions/runs/47697920166) passed eight tests, checked the archive checksum and generated the full benchmark confusion tables. The original Facebook export is not inferred from these results.
+
 ## Outputs
 
 | File | Contents |
