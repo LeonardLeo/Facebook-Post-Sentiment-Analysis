@@ -30,6 +30,12 @@ python analyse.py --input examples/demo_posts.json --output demo-results
 
 This fixture is not a Facebook dataset and its outputs are not findings about real social-media behaviour.
 
+## Functional demonstration
+
+The synthetic fixture contains nine entries: seven text-bearing posts and two entries without usable text. The workflow classified the seven text posts as three positive, two neutral and two negative. These counts demonstrate the output format and accounting only; they are not a measure of model accuracy or real Facebook sentiment.
+
+The [automated validation](https://github.com/LeonardLeo/sentiment_analysis_on_facebook_posts/actions/runs/47682034271) passed all five tests and generated the aggregate CSV and both charts.
+
 ## Outputs
 
 | File | Contents |
@@ -41,4 +47,4 @@ This fixture is not a Facebook dataset and its outputs are not findings about re
 
 ## Limitations and data privacy
 
-VADER can misinterpret sarcasm, mixed sentiments, slang, specialist vocabulary and non-English text. Without human-annotated examples, the score distribution does not measure classification accuracy. The original private export is not supplied with this repository, so the current implementation cannot report verified findings from it. Keep private exports and generated reports out of source control. The historical notebook contains cached personal text and should remain private until it has been reviewed and sanitised.
+VADER can misinterpret sarcasm, mixed sentiments, slang, specialist vocabulary and non-English text. Without human-annotated examples, the score distribution does not measure classification accuracy. The original private export is not supplied with this repository, so the current implementation cannot report verified findings from it. Keep private exports and generated reports out of source control. The historical notebook's cached outputs have been cleared from the current development version. Earlier Git history may still contain personal text; keep the repository private until the history has been reviewed and, if necessary, sanitised.
