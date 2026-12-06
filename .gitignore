@@ -5,3 +5,5 @@ results/
 demo-results/
 private-data/
 your_posts*.json
+
+benchmark-results/

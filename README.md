@@ -36,6 +36,12 @@ The synthetic fixture contains nine entries: seven text-bearing posts and two en
 
 The [automated validation](https://github.com/LeonardLeo/sentiment_analysis_on_facebook_posts/actions/runs/47682034271) passed all five tests and generated the aggregate CSV and both charts.
 
+## Labelled review benchmark
+
+The separate [UCI Sentiment Labelled Sentences dataset](https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences) (Kotzias et al., 2015, DOI 10.24432/C57604, CC BY 4.0) contains 3,000 manually labelled review sentences, balanced within Amazon, IMDb and Yelp. The benchmark downloads the original archive, checks its SHA-256 and validates the published class counts. Run `python benchmark.py` or supply the original archive with `--archive`.
+
+The same fixed VADER scoring rules are evaluated without fitting or tuning on these labels. Since the reference annotations are binary, neutral predictions are counted as abstentions, not as correct labels. Accuracy over all sentences, coverage and accuracy among non-neutral predictions are reported separately for each domain. These reviews are not Facebook posts and do not establish three-class Facebook accuracy. No raw review text is written to the benchmark outputs.
+
 ## Outputs
 
 | File | Contents |
