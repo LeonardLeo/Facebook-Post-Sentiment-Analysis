@@ -15,7 +15,7 @@ VADER is a lexicon- and rule-based sentiment method, not a supervised model trai
 Use Python 3.11 in a virtual environment.
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -c requirements-lock.txt
 python -m pytest -q
 python analyse.py --input /path/to/your_posts_1.json --output results
 ```
