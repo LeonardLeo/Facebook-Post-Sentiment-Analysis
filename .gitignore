@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.venv/
+results/
+demo-results/
+private-data/
+your_posts*.json
+
+benchmark-results/
